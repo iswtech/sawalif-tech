@@ -14,175 +14,78 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f3ea,#121416);--card:light-dark(#fff,#1c1f22);--line:light-dark(#e3dccd,#2e3236);--ink:light-dark(#15181b,#f3efe6);--mut:light-dark(#5f5a50,#a8a397);--kh:light-dark(#0b6b45,#34c88a);--zi:light-dark(#9a5b00,#f5b652);--tm:light-dark(#b3361f,#ff7a66);--scr:#0f1113;--scr2:#1c1f22;--sl:#2e3236;--on:#f3efe6;--onm:#a8a397;--khb:#34c88a;--khd:#0b6b45;--zf:#f2a93b;--dk:#15181b;--ring:0 0 0 2px var(--bg),0 0 0 4px var(--kh)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Readex Pro","Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-a{color:inherit}h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
-.band{padding-block:clamp(40px,6vw,88px)}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;direction:ltr;unicode-bidi:isolate}
-.tag{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--dk);white-space:nowrap}
-.t-ai{background:var(--khb)}.t-how{background:var(--zf)}.t-apps{background:#a8e6c8}.t-tip{background:#f3efe6;box-shadow:inset 0 0 0 1px #d8d1c2}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-family:inherit;font-weight:600;font-size:16px;line-height:1;text-decoration:none;cursor:pointer;border:0}
-.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:0;box-shadow:var(--ring)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<style>
-.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.sh h2{font-size:clamp(28px,3.4vw,40px)}
-.sh p{margin:6px 0 0;color:var(--mut);max-width:40em}
-.pop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.pc{background:var(--scr);color:var(--on);border-radius:20px;padding:22px 20px 18px;display:flex;flex-direction:column;gap:14px;text-decoration:none;min-height:300px;position:relative;overflow:hidden;transition:transform .2s}
-.pc:hover{transform:translateY(-4px)}
-.pc::before{content:"";position:absolute;inset:0 0 55% 0;background-image:radial-gradient(#262a2e 1.3px,transparent 1.4px);background-size:16px 16px}
-.pc>*{position:relative}
-.pc .row{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--onm)}
-.pc .tag{height:26px;font-size:12.5px;padding:0 11px}
-.pc h3{font-size:21px;line-height:1.45}
-.pc .k{margin-top:auto;font-size:13px;color:var(--onm)}
-.pc .v{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--sl);padding-top:12px;font-size:14px;color:var(--onm)}
-.pc .v b{color:var(--khb);font-size:22px;font-weight:700}
-.note{font-size:13px;color:var(--mut);margin-top:14px}
-@media(max-width:980px){.pop{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.pop{grid-template-columns:1fr}.pc{min-height:0}}
-</style>
-<style>
-.lib{background:var(--card);border-block:1px solid var(--line)}
-.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.search{flex:1 1 280px;position:relative}
-.search input{width:100%;height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Readex Pro",sans-serif;padding:0 46px 0 16px}
-.search svg{position:absolute;inset-inline-start:16px;top:16px;color:var(--mut)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Readex Pro",sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips .sep{width:1px;background:var(--line);margin-inline:4px}
-.found{font-size:14px;color:var(--mut);margin:0 0 12px}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.it{border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:var(--bg)}
-.it .n{grid-row:span 3;font:600 15px "IBM Plex Mono",monospace;color:var(--mut);padding-top:4px;direction:ltr}
-.it h3{font-size:17px;font-weight:600;line-height:1.55}
-.it .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut)}
-.it .meta .tag{height:24px;font-size:12px;padding:0 10px}
-.how{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
-.how code{flex:1;font:500 13.5px/1.7 "IBM Plex Mono",monospace;direction:ltr;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
-.how.ar code{font-family:"Readex Pro",sans-serif;direction:rtl;text-align:right}
-.cp{flex:none;min-width:44px;height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mut);font:500 13px "Readex Pro",sans-serif;cursor:pointer;padding:0 10px}
-.cp:hover{color:var(--ink)}.cp.ok{color:var(--kh);border-color:var(--kh)}
-.empty{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--mut)}
-.more{display:flex;justify-content:center;margin-top:20px}
-.more button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-@media(max-width:760px){.list{grid-template-columns:1fr}}
-</style>
-<style>
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.cat{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.cat h3{font-size:19px}
-.cat p{margin:0;color:var(--mut);font-size:15px}
-.cat b{font-size:14px;color:var(--ink);font-weight:600;margin-top:auto}
-@media(max-width:980px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.cats{grid-template-columns:1fr}}
-</style>
-<style>
-.end{background:var(--khd);color:#f3efe6;text-align:center}
-.end .wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
-.end h2{font-size:clamp(34px,5vw,56px)}
-.end h2 b{color:var(--zf)}
-.end p{margin:0;max-width:32em;opacity:.9;font-size:17px}
-.end .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.end .btn{background:#f3efe6;color:#0b3a26}
-.end .btn:hover{background:#fff}
-.end .btn.alt{background:transparent;color:#f3efe6;box-shadow:inset 0 0 0 1.5px rgba(243,239,230,.6)}
-.end .btn.alt:hover{box-shadow:inset 0 0 0 1.5px #f3efe6}
-.contact{margin-top:14px;width:100%;max-width:620px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:rgba(15,17,19,.28);border:1.5px solid rgba(243,239,230,.18);border-radius:20px;padding:22px 24px;text-align:right}
-.contact h3{margin:0 0 4px;font-size:20px;font-weight:700;color:#f3efe6}
-.contact p{margin:0;font-size:15px;opacity:.85}
-.end .btn.wa{background:var(--zf);color:var(--dk);font-weight:700;min-height:52px;padding:0 24px}
-.end .btn.wa:hover{background:#f6bb5f}
-@media (max-width:560px){.contact{flex-direction:column;text-align:center;justify-content:center}.contact .btn.wa{width:100%;justify-content:center}}
-.landing{min-height:100svh;display:flex;align-items:center;padding-block:48px}
-.landing .wrap{width:100%}
-.end .btn.browse{background:#f3efe6;color:#0b3a26;font-weight:700;font-size:18px;min-height:56px;padding:0 30px;border-radius:14px;margin-top:6px}
-.end .btn.browse:hover{background:#fff}
-.socs{display:flex;gap:16px;justify-content:center}
-.soc{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#f3efe6;box-shadow:inset 0 0 0 1.5px rgba(243,239,230,.55);transition:background .2s,color .2s,transform .2s}
-.soc:hover{background:#f3efe6;color:#0b6b45;transform:translateY(-2px)}
-.soc:focus-visible{outline:0;box-shadow:0 0 0 3px #f2a93b}
-footer{background:var(--scr);color:var(--onm);font-size:13px;padding-block:22px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+:root{--scr:#0F1113;--raised:#1C1F22;--line:#2E3236;--on:#F3EFE6;--mut:#A8A397;--khb:#34C88A;--kh:#0B6B45;--zf:#F2A93B;--dk:#15181B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--scr);color:var(--on)}
+body{font:16px/1.7 "Readex Pro","Noto Sans Arabic",Tahoma,sans-serif;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip;position:relative}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(var(--line) 1.4px,transparent 1.5px);background-size:24px 24px;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 45%,transparent 80%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 45%,transparent 80%);pointer-events:none}
+body::after{content:"";position:fixed;left:50%;top:-220px;width:760px;height:560px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(52,200,138,.22),transparent);pointer-events:none}
+main{position:relative;z-index:1;flex:1;width:100%;max-width:520px;margin:0 auto;padding:56px 22px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.mark{width:104px;height:104px;filter:drop-shadow(0 10px 30px rgba(52,200,138,.35))}
+h1{margin:0;font-size:clamp(40px,11vw,56px);font-weight:700;line-height:1.15;letter-spacing:-.5px}
+h1 b{color:var(--zf);font-weight:700}
+.tag{margin:-8px 0 0;font-size:19px;font-weight:600}
+.sub{margin:-10px 0 0;color:var(--mut);font-size:15.5px;max-width:26em}
+.stats{width:100%;display:grid;grid-template-columns:repeat(3,1fr);background:var(--raised);border:1px solid var(--line);border-radius:18px;padding:14px 6px}
+.stats div{display:flex;flex-direction:column;gap:2px}
+.stats div+div{border-inline-start:1px solid var(--line)}
+.stats strong{font-size:22px;font-weight:700;line-height:1.3}
+.stats span{font-size:13px;color:var(--mut)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border-radius:16px;font:700 18px "Readex Pro",sans-serif;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:active{transform:translateY(1px)}
+.browse{background:var(--khb);color:var(--dk);box-shadow:0 8px 28px rgba(52,200,138,.28)}
+.browse:hover{background:#4dd79c;transform:translateY(-2px)}
+.browse svg{transition:transform .2s}.browse:hover svg{transform:translateX(-4px)}
+.label{display:flex;align-items:center;gap:12px;width:100%;color:var(--mut);font-size:13px;font-weight:500}
+.label::before,.label::after{content:"";flex:1;height:1px;background:var(--line)}
+.socs{display:flex;gap:14px;justify-content:center;margin-top:-6px}
+.soc{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;color:var(--on);background:var(--raised);border:1px solid var(--line);transition:transform .2s,background .2s,color .2s,border-color .2s}
+.soc:hover{transform:translateY(-3px)}
+.soc.tt:hover{background:#000;border-color:#fff3}
+.soc.yt:hover{background:#FF0000;border-color:#FF0000}
+.soc.ig:hover{background:#E4405F;border-color:#E4405F}
+.contact{width:100%;background:var(--raised);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:var(--zf)}
+.contact h2{margin:0;font-size:19px;font-weight:700}
+.contact p{margin:-8px 0 0;color:var(--mut);font-size:14.5px}
+.wa{background:var(--zf);color:var(--dk);min-height:54px;font-size:17px;box-shadow:0 3px 0 #a86f17}
+.wa:hover{background:#f6bb5f;transform:translateY(-2px)}
+a:focus-visible{outline:0;box-shadow:0 0 0 3px var(--scr),0 0 0 5px var(--zf)}
+footer{position:relative;z-index:1;text-align:center;color:var(--mut);font-size:12.5px;padding:18px 22px 26px;line-height:1.8}
+footer .mono{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate}
+main>*{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}main>*:nth-child(4){animation-delay:.15s}main>*:nth-child(5){animation-delay:.2s}main>*:nth-child(6){animation-delay:.25s}main>*:nth-child(7){animation-delay:.3s}main>*:nth-child(8){animation-delay:.35s}main>*:nth-child(9){animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){main>*{animation:none}}
 </style>
 </head>
 <body>
-
-<style>
-.hero{background:var(--scr);color:var(--on);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0 0 40% 0;background-image:radial-gradient(var(--sl) 1.6px,transparent 1.7px);background-size:24px 24px;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
-.nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:20px}
-.brand b{color:var(--zf);font-weight:700}
-.nav nav{display:flex;gap:6px;flex-wrap:wrap}
-.nav nav a{color:var(--onm);text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px}
-.nav nav a:hover{color:var(--on);background:var(--scr2)}
-.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(24px,5vw,64px) clamp(48px,7vw,96px)}
-.hero h1{font-size:clamp(40px,6.4vw,76px);line-height:1.12;letter-spacing:-.5px}
-.hero h1 span{display:block;color:var(--onm);font-size:.46em;font-weight:500;margin-top:14px;letter-spacing:0}
-.lead{color:var(--on);opacity:.86;font-size:18px;max-width:34em;margin:22px 0 30px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.b-main{background:var(--khb);color:#0b1410}
-.b-main:hover{background:#4bd89b}
-.b-ghost{background:transparent;color:var(--on);box-shadow:inset 0 0 0 1.5px var(--sl)}
-.b-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--onm)}
-.stats{display:flex;gap:clamp(20px,4vw,44px);flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--sl)}
-.stats div{font-size:14px;color:var(--onm)}
-.stats strong{display:block;font-size:clamp(26px,3vw,34px);color:var(--on);font-weight:700;line-height:1.2}
-.stats small{flex-basis:100%;font-size:13px;color:var(--onm)}
-.phone{position:relative;justify-self:center;width:min(100%,330px);aspect-ratio:9/16;border-radius:38px;background:var(--scr);box-shadow:0 0 0 10px #24282c,0 0 0 11px #3a3f44,0 40px 80px -20px rgba(0,0,0,.8);overflow:hidden;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{transform:translateY(30px);opacity:0}}
-.phone::before{content:"";position:absolute;inset:0 0 50% 0;background-image:radial-gradient(#2a2e32 1.2px,transparent 1.3px);background-size:13px 13px}
-.cov{position:absolute;inset:0;padding:20% 9% 0;display:flex;flex-direction:column;gap:6%}
-.cov .row{display:flex;align-items:center;gap:8px}
-.cov .row .tag{height:24px;font-size:12px;padding:0 10px}
-.cov .row span{font-size:11.5px;color:var(--onm);font-weight:500}
-.cov h3{font-size:clamp(22px,6.8vw,29px);line-height:1.35;color:var(--on)}
-.cov h3 em{font-style:normal;color:#ff7a66}
-.mail{background:var(--scr2);border:1px solid var(--sl);border-radius:14px;padding:12px;font-size:12px;color:var(--onm)}
-.mail i{display:block;height:7px;border-radius:4px;background:var(--sl);margin:7px 0}
-.mail i:nth-child(3){width:70%}
-.mail .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.key{display:inline-block;font:600 12px "IBM Plex Mono",monospace;padding:6px 10px;border-radius:6px;background:var(--zf);color:var(--dk);box-shadow:0 3px 0 #a86f17}
-.clock{display:inline-flex;gap:6px;align-items:center;color:var(--khb);font-weight:600;font-size:13px}
-.sig{position:absolute;inset-inline-start:9%;bottom:15%;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--on)}
-.tt{position:absolute;inset:auto 0 0 0;height:13%;background:linear-gradient(transparent,rgba(0,0,0,.6))}
-.big-mark{position:absolute;inset-inline-end:-40px;top:-30px;width:150px;opacity:.95;transform:rotate(-8deg)}
-.hgrid .pic{position:relative}
-@media(max-width:760px){.hgrid{grid-template-columns:1fr}.hgrid .pic{order:2;padding-inline:20px}.big-mark{width:96px;inset-inline-end:0;top:-24px}}
-</style>
-<section class="band end landing" id="follow">
-  <div class="wrap">
-    <svg width="110" height="110" viewBox="0 0 120 120" aria-hidden="true"><use href="#markLight"/></svg>
-    <h2>سواليف <b>تقنية</b></h2>
-    <p>سالفة جديدة كل يوم على تيك توك. تابعنا، وقل لنا في التعليقات وش السالفة الجاية.</p>
-    <a class="btn browse" href="/sawalif/">تصفّح السوالف التقنية<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-    <div class="socs">
-      <a class="soc" href="https://www.tiktok.com/@iswtech" target="_blank" rel="noopener" aria-label="تيك توك" title="تيك توك"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
-      <a class="soc" href="https://www.youtube.com/@iswtech" target="_blank" rel="noopener" aria-label="يوتيوب" title="يوتيوب"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-      <a class="soc" href="https://www.instagram.com/iswtech.sa/" target="_blank" rel="noopener" aria-label="انستقرام" title="انستقرام"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
-    </div>
-    <div class="contact">
-      <div class="ct-txt">
-        <h3>عندك سؤال أو فكرة سالفة؟</h3>
-        <p>راسلنا على الواتساب، ونرد عليك بأقرب وقت.</p>
-      </div>
-      <a class="btn wa" href="https://wa.me/966558788929?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AC%D8%A7%D9%8A%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B3%D9%88%D8%A7%D9%84%D9%8A%D9%81%20%D8%AA%D9%82%D9%86%D9%8A%D8%A9" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="3"/></svg>راسلنا واتساب</a>
-    </div>
+<main>
+  <svg class="mark" viewBox="0 0 120 120" role="img" aria-label="شعار سواليف تقنية"><use href="#mark"/></svg>
+  <h1>سواليف <b>تقنية</b></h1>
+  <p class="tag">نسولف لك في التقنية 💬</p>
+  <p class="sub">اختصارات وحيل توفر وقتك في الدوام، بلهجتنا وفي أقل من نص دقيقة.</p>
+  <div class="stats">
+    <div><strong>+18 ألف</strong><span>متابع</span></div>
+    <div><strong>+56 ألف</strong><span>إعجاب</span></div>
+    <div><strong>كل يوم</strong><span>سالفة جديدة</span></div>
   </div>
-</section>
-<footer><div class="wrap"><span>© ٢٠٢٦ سواليف تقنية · <span class="mono">sawalif-tech.com</span></span><span>أسماء البرامج علامات تجارية لأصحابها، والقناة مستقلة وما لها علاقة بمايكروسوفت.</span></div></footer>
-
+  <a class="btn browse" href="/sawalif/">تصفّح السوالف التقنية<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+  <div class="label">تابعنا</div>
+  <div class="socs">
+    <a class="soc tt" href="https://www.tiktok.com/@iswtech" target="_blank" rel="noopener" aria-label="تيك توك" title="تيك توك"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+    <a class="soc yt" href="https://www.youtube.com/@iswtech" target="_blank" rel="noopener" aria-label="يوتيوب" title="يوتيوب"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+    <a class="soc ig" href="https://www.instagram.com/iswtech.sa/" target="_blank" rel="noopener" aria-label="انستقرام" title="انستقرام"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+  </div>
+  <section class="contact">
+    <h2>عندك سؤال أو فكرة سالفة؟</h2>
+    <p>راسلنا على الواتساب، ونرد عليك بأقرب وقت.</p>
+    <a class="btn wa" href="https://wa.me/966558788929?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AC%D8%A7%D9%8A%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B3%D9%88%D8%A7%D9%84%D9%8A%D9%81%20%D8%AA%D9%82%D9%86%D9%8A%D8%A9" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="3"/></svg>راسلنا واتساب</a>
+  </section>
+</main>
+<footer>© ٢٠٢٦ سواليف تقنية · <span class="mono">sawalif-tech.com</span><br>أسماء البرامج علامات تجارية لأصحابها، والقناة مستقلة.</footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 120 120"><path fill="#34C88A" d="M32 12H88A22 22 0 0 1 110 34V70A22 22 0 0 1 98 89.6L104 108L80 92H32A22 22 0 0 1 10 70V34A22 22 0 0 1 32 12Z"/><rect fill="#0F1113" x="38" y="30" width="54" height="10" rx="5"/><rect fill="#F2A93B" x="52" y="47" width="40" height="18" rx="5"/><rect fill="#0F1113" x="28" y="52" width="16" height="8" rx="4"/><rect fill="#0F1113" x="56" y="72" width="36" height="10" rx="5"/></symbol>
-  <symbol id="markLight" viewBox="0 0 120 120"><path fill="#F7F3EA" d="M32 12H88A22 22 0 0 1 110 34V70A22 22 0 0 1 98 89.6L104 108L80 92H32A22 22 0 0 1 10 70V34A22 22 0 0 1 32 12Z"/><rect fill="#0B6B45" x="38" y="30" width="54" height="10" rx="5"/><rect fill="#F2A93B" x="52" y="47" width="40" height="18" rx="5"/><rect fill="#0B6B45" x="28" y="52" width="16" height="8" rx="4"/><rect fill="#0B6B45" x="56" y="72" width="36" height="10" rx="5"/></symbol>
 </svg>
-
 </body>
 </html>
