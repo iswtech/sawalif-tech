@@ -105,8 +105,6 @@ dialog::backdrop{background:rgba(10,12,14,.6)}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .acts .btn{flex:1 1 200px;justify-content:center}
 .b-tt{background:var(--khb);color:#0b1410}.b-tt:hover{background:#4bd89b}
-.b-cp{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-.b-cp.ok{color:var(--kh);box-shadow:inset 0 0 0 1.5px var(--kh)}
 .rel{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 .rel a{display:flex;gap:10px;align-items:baseline;padding:10px 4px;text-decoration:none;border-radius:8px;font-size:15px}
 .rel a:hover{background:var(--bg)}
@@ -170,7 +168,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div id="dSteps"></div>
     <div class="acts">
       <a class="btn b-tt" id="dVid" target="_blank" rel="noopener">شوف السالفة على تيك توك</a>
-      <button class="btn b-cp" id="dCopy" type="button">انسخ الخطوات</button>
     </div>
     <div class="rel" id="dRel"></div>
     <div class="pn"><button id="dNext" type="button">→ السالفة الأحدث</button><button id="dPrev" type="button">السالفة الأقدم ←</button></div>
@@ -297,7 +294,6 @@ function open(n,push=true){const s=by[n];if(!s)return;cur=n;const c=CATS[s[1]];
   $('dTitle').textContent=s[3];
   $('dSteps').innerHTML=ways(s).map((w,i)=>(i?'<div class="or">أو</div>':'')+`<ol class="steps">${w.map(t=>`<li><span>${stepHTML(t)}</span></li>`).join('')}</ol>`).join('');
   const v=$('dVid');v.href=V[n]?`${TT}/video/${V[n]}`:TT;v.textContent=V[n]?'شوف السالفة على تيك توك':'شوف السوالف على تيك توك';
-  const cp=$('dCopy');cp.textContent='انسخ الخطوات';cp.classList.remove('ok');
   const rel=NEW.filter(x=>x[2]===s[2]&&x[0]!==n).slice(0,3);
   $('dRel').innerHTML=rel.length?`<h4>سوالف ثانية في ${esc(s[2])}</h4>`+rel.map(x=>`<a href="#s${x[0]}" data-n="${x[0]}"><span class="num">${pad(x[0])}</span><span>${esc(x[3])}</span></a>`).join(''):'';
   const i=NEW.findIndex(x=>x[0]===n);
@@ -313,8 +309,6 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)op
 $('dRel').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();open(+a.dataset.n)});
 $('dNext').addEventListener('click',()=>{const i=NEW.findIndex(x=>x[0]===cur);if(i>0)open(NEW[i-1][0])});
 $('dPrev').addEventListener('click',()=>{const i=NEW.findIndex(x=>x[0]===cur);if(i<NEW.length-1)open(NEW[i+1][0])});
-$('dCopy').addEventListener('click',async()=>{const s=by[cur];const txt=`سالفة ${pad(cur)}: ${s[3]}\n`+ways(s).map(w=>w.map((t,i)=>`${i+1}. ${t}`).join('\n')).join('\nأو:\n')+`\nsawalif-tech.com/sawalif/#s${cur}`;
-  const b=$('dCopy');try{await navigator.clipboard.writeText(txt);b.textContent='تم النسخ ✓';b.classList.add('ok')}catch(_){b.textContent='ما قدرت أنسخ'}});
 const fromHash=()=>{const m=location.hash.match(/^#s(\d+)$/);if(m&&by[+m[1]])open(+m[1],false);else close()};
 addEventListener('popstate',fromHash);
 render();fromHash();
