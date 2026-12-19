@@ -255,6 +255,8 @@ const S=[
 const V={53:'7718367023020985621',54:'7718474155049504052',55:'7718733966265666836',56:'7718838387288853780',57:'7719476199319162133',58:'7719847306178071828',59:'7720206793493761288'};
 // الأشهر (من شبكة الحساب ٥ ديسمبر ٢٠٢٦)
 const POP=[30,6,5,46];
+// السوالف اللي لها شرح مصوّر بصفحة خاصة: /sawalif/NN/
+const ART=[59];
 // ألوان البرامج والتبويبات
 const APPC={'أوتلوك':'#2f7fd8','إكسل':'#1f9d5c','وورد':'#3b6fd1','باوربوينت':'#d2603a','ويندوز':'#0f9bd7','ذكاء اصطناعي':'#34c88a','الجوال':'#a970e0','المتصفح':'#e3a21a'};
 const TABS=[['الكل',null],['⭐ الأشهر','pop'],['أوتلوك'],['إكسل'],['وورد'],['ويندوز'],['باوربوينت'],['غيرها','other']];
@@ -279,7 +281,7 @@ function render(){
   let r=NEW.filter(s=>inTab(s,tab)&&(!nq||norm(s[3]+' '+s[2]+' '+s[4]+' '+s[0]).includes(nq)));
   if(tab==='pop')r=POP.map(n=>by[n]);
   $('found').textContent=nq?`${r.length} سالفة فيها «${q.trim()}»`:(tab==='pop'?'أكثر السوالف مشاهدة في الحساب':`${r.length} سالفة · الأحدث أول`);
-  $('grid').innerHTML=r.length?r.map(s=>{const st=ways(s)[0].length;return `<button class="card" type="button" data-n="${s[0]}"><span class="row"><span class="app" style="--c:${APPC[s[2]]||'#888'}"><i></i>${esc(s[2])}</span><span class="num">${pad(s[0])}</span></span><h3>${hl(s[3],nq)}</h3><span class="go"><span>${st===2?'خطوتين':st+' '+(st>10||st<2?'خطوة':'خطوات')}</span><b>شوف الحل ←</b></span></button>`}).join(''):`<p class="empty">ما لقينا سالفة عن «${esc(q.trim())}». جرّب كلمة ثانية، أو اكتبها لنا في تعليقات تيك توك ونسوي لها سالفة.</p>`;
+  $('grid').innerHTML=r.length?r.map(s=>{const st=ways(s)[0].length,art=ART.includes(s[0]);return `<${art?`a href="${s[0]}/"`:'button type="button"'} class="card" data-n="${s[0]}"><span class="row"><span class="app" style="--c:${APPC[s[2]]||'#888'}"><i></i>${esc(s[2])}</span><span class="num">${pad(s[0])}</span></span><h3>${hl(s[3],nq)}</h3><span class="go"><span>${st===2?'خطوتين':st+' '+(st>10||st<2?'خطوة':'خطوات')}${art?' · بالصور 📷':''}</span><b>${art?'الشرح المصوّر ←':'شوف الحل ←'}</b></span></${art?'a':'button'}>`}).join(''):`<p class="empty">ما لقينا سالفة عن «${esc(q.trim())}». جرّب كلمة ثانية، أو اكتبها لنا في تعليقات تيك توك ونسوي لها سالفة.</p>`;
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.k||null;
   $('tabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
@@ -293,6 +295,7 @@ function open(n,push=true){const s=by[n];if(!s)return;cur=n;const c=CATS[s[1]];
   $('dMeta').innerHTML=`<span class="tag ${c[1]}">${c[0]}</span><span>سالفة <bdi dir="ltr">${pad(n)}</bdi> · ${esc(s[2])}</span>`;
   $('dTitle').textContent=s[3];
   $('dSteps').innerHTML=ways(s).map((w,i)=>(i?'<div class="or">أو</div>':'')+`<ol class="steps">${w.map(t=>`<li><span>${stepHTML(t)}</span></li>`).join('')}</ol>`).join('');
+  if(ART.includes(n)){location.href=n+'/';return}
   const v=$('dVid');v.href=V[n]?`${TT}/video/${V[n]}`:TT;v.textContent=V[n]?'شوف السالفة على تيك توك':'شوف السوالف على تيك توك';
   const rel=NEW.filter(x=>x[2]===s[2]&&x[0]!==n).slice(0,3);
   $('dRel').innerHTML=rel.length?`<h4>سوالف ثانية في ${esc(s[2])}</h4>`+rel.map(x=>`<a href="#s${x[0]}" data-n="${x[0]}"><span class="num">${pad(x[0])}</span><span>${esc(x[3])}</span></a>`).join(''):'';
@@ -305,7 +308,7 @@ function close(){if(dlg.open)dlg.close()}
 dlg.addEventListener('close',()=>{cur=null;if(location.hash.startsWith('#s'))history.pushState({},'',location.pathname+location.search)});
 $('dClose').addEventListener('click',close);
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.n)});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button.card');if(b)open(+b.dataset.n)});
 $('dRel').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();open(+a.dataset.n)});
 $('dNext').addEventListener('click',()=>{const i=NEW.findIndex(x=>x[0]===cur);if(i>0)open(NEW[i-1][0])});
 $('dPrev').addEventListener('click',()=>{const i=NEW.findIndex(x=>x[0]===cur);if(i<NEW.length-1)open(NEW[i+1][0])});
