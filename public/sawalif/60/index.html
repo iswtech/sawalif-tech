@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إضافة توقيت ثاني في تقويم أوتلوك بالصور | Outlook Second Time Zone · سواليف تقنية</title>
+<meta name="description" content="كيف تضيف توقيت ثاني في تقويم أوتلوك عشان تعرف وقت الاجتماع بتوقيتك وتوقيتهم: File ← Options ← Calendar ← Show a second time zone. بالصور.">
+<meta name="keywords" content="توقيت ثاني في أوتلوك, منطقة زمنية ثانية في التقويم, فرق التوقيت في أوتلوك, Outlook second time zone, Show a second time zone">
+<meta property="og:title" content="اجتماع مع فريق برا الساعة 10… بتوقيتهم ولا توقيتنا؟ · سالفة #60">
+<meta property="og:description" content="إضافة منطقة زمنية ثانية في تقويم أوتلوك خطوة بخطوة بالصور.">
+<meta property="og:url" content="https://sawalif-tech.com/sawalif/60/">
+<meta property="og:image" content="https://sawalif-tech.com/sawalif/60/res.webp">
+<link rel="canonical" href="https://sawalif-tech.com/sawalif/60/">
+<meta name="theme-color" content="#0F1113">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%230F1113'/%3E%3Cpath fill='%2334C88A' d='M32 12H88A22 22 0 0 1 110 34V70A22 22 0 0 1 98 89.6L104 108L80 92H32A22 22 0 0 1 10 70V34A22 22 0 0 1 32 12Z'/%3E%3Crect fill='%230F1113' x='38' y='30' width='54' height='10' rx='5'/%3E%3Crect fill='%23F2A93B' x='52' y='47' width='40' height='18' rx='5'/%3E%3Crect fill='%230F1113' x='28' y='52' width='16' height='8' rx='4'/%3E%3Crect fill='%230F1113' x='56' y='72' width='36' height='10' rx='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f3ea,#121416);--card:light-dark(#fff,#1c1f22);--line:light-dark(#e3dccd,#2e3236);--ink:light-dark(#15181b,#f3efe6);--mut:light-dark(#5f5a50,#a8a397);--kh:light-dark(#0b6b45,#34c88a);--zi:light-dark(#9a5b00,#f5b652);--tm:light-dark(#b3361f,#ff7a66);--scr:#0f1113;--scr2:#1c1f22;--sl:#2e3236;--on:#f3efe6;--onm:#a8a397;--khb:#34c88a;--khd:#0b6b45;--zf:#f2a93b;--dk:#15181b;--ring:0 0 0 2px var(--bg),0 0 0 4px var(--kh)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Readex Pro","Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;direction:ltr;unicode-bidi:isolate}
+.tag{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--dk);white-space:nowrap}
+.t-ai{background:var(--khb)}.t-how{background:var(--zf)}.t-apps{background:#a8e6c8}.t-tip{background:#f3efe6;box-shadow:inset 0 0 0 1px #d8d1c2}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-family:inherit;font-weight:600;font-size:16px;line-height:1;text-decoration:none;cursor:pointer;border:0}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:0;box-shadow:var(--ring)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.top{background:var(--scr);color:var(--on)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px}
+.brand b{color:var(--zf)}
+.top nav{display:flex;gap:4px}
+.top nav a{color:var(--onm);text-decoration:none;padding:8px 12px;border-radius:10px;font-size:15px}
+.top nav a:hover{color:var(--on);background:var(--scr2)}
+.art{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,48px) max(5vw,16px) 64px}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:18px}
+.crumb a{color:var(--kh);text-decoration:none}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:12px}
+.meta .tag{height:26px;font-size:12.5px;padding:0 11px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.35}
+.lead{font-size:18px;color:var(--mut);margin:14px 0 22px}
+.quick{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;margin-bottom:28px}
+.quick b{display:block;font-size:13px;color:var(--mut);font-weight:500;margin-bottom:4px}
+.quick bdi{font:500 14.5px "IBM Plex Mono",monospace}
+h2{font-size:clamp(22px,3.4vw,28px);margin:40px 0 16px}
+ol.st{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:28px}
+ol.st li{counter-increment:s}
+ol.st p{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;font-size:18px;line-height:1.7}
+ol.st p::before{content:counter(s);flex:none;width:32px;height:32px;margin-top:2px;border-radius:50%;display:grid;place-items:center;background:var(--khb);color:#0b1410;font:700 15px "IBM Plex Mono",monospace}
+ol.st img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--scr)}
+bdi{font-family:"IBM Plex Mono","Readex Pro",monospace;font-weight:500;font-size:.92em}
+.box{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--zf);border-radius:12px;padding:14px 18px;margin:16px 0;font-size:16.5px}
+.box p{margin:0 0 8px}.box p:last-child{margin:0}
+.qa{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:10px 0;padding:0 16px}
+.qa summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0;list-style-position:inside}
+.qa p{margin:0 0 14px;color:var(--ink);font-size:16px;overflow-wrap:anywhere}
+.src{font-size:13px;color:var(--mut)}.src a{color:var(--kh)}
+.vid{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--scr);color:var(--on);border-radius:18px;padding:20px 22px;margin-top:40px}
+.vid p{margin:0;font-size:16px}
+.b-tt{background:var(--khb);color:#0b1410}.b-tt:hover{background:#4bd89b}
+.more{margin-top:32px}
+.more a{display:flex;gap:10px;padding:10px 4px;text-decoration:none;font-size:16px;border-radius:8px}
+.more a:hover{background:var(--card)}
+.more .num{font:600 14px "IBM Plex Mono",monospace;color:var(--mut);direction:ltr}
+footer{background:var(--scr);color:var(--onm);font-size:13px;padding-block:22px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "HowTo", "name": "إضافة منطقة زمنية ثانية في تقويم أوتلوك", "description": "كيف تضيف توقيت ثاني في تقويم أوتلوك عشان تعرف وقت الاجتماع بتوقيتك وتوقيتهم: File ← Options ← Calendar ← Show a second time zone. بالصور.", "inLanguage": "ar", "step": [{"@type": "HowToStep", "position": 1, "text": "افتح أوتلوك واضغط File.", "image": "https://sawalif-tech.com/sawalif/60/file.webp"}, {"@type": "HowToStep", "position": 2, "text": "اختر Options.", "image": "https://sawalif-tech.com/sawalif/60/opt.webp"}, {"@type": "HowToStep", "position": 3, "text": "من اليسار اختر Calendar.", "image": "https://sawalif-tech.com/sawalif/60/cal.webp"}, {"@type": "HowToStep", "position": 4, "text": "انزل لـTime zones، واكتب في Label اسم لتوقيتك (مثلاً: الرياض).", "image": "https://sawalif-tech.com/sawalif/60/l1.webp"}, {"@type": "HowToStep", "position": 5, "text": "حط صح على Show a second time zone.", "image": "https://sawalif-tech.com/sawalif/60/chk.webp"}, {"@type": "HowToStep", "position": 6, "text": "اكتب اسم التوقيت الثاني في Label (مثلاً: لندن).", "image": "https://sawalif-tech.com/sawalif/60/l2.webp"}, {"@type": "HowToStep", "position": 7, "text": "من Time zone اختر توقيتهم.", "image": "https://sawalif-tech.com/sawalif/60/lon.webp"}, {"@type": "HowToStep", "position": 8, "text": "اضغط OK.", "image": "https://sawalif-tech.com/sawalif/60/ok.webp"}, {"@type": "HowToStep", "position": 9, "text": "افتح التقويم، ويطلع لك عمود ساعات لكل توقيت.", "image": "https://sawalif-tech.com/sawalif/60/res.webp"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أضيف توقيت ثاني في تقويم أوتلوك؟", "acceptedAnswer": {"@type": "Answer", "text": "File ← Options ← Calendar، وتحت Time zones حط صح على Show a second time zone واختر التوقيت، وOK."}}, {"@type": "Question", "name": "ليش ما يطلع التوقيت الثاني في التقويم؟", "acceptedAnswer": {"@type": "Answer", "text": "يطلع في عرض اليوم أو الأسبوع بس. غيّر العرض من Month إلى Day أو Week."}}, {"@type": "Question", "name": "هل يغيّر أوقات مواعيدي؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، يضيف عمود ساعات للعرض بس، ومواعيدك تبقى زي ما هي."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "مكتبة السوالف", "item": "https://sawalif-tech.com/sawalif/"}, {"@type": "ListItem", "position": 2, "name": "إضافة منطقة زمنية ثانية في تقويم أوتلوك", "item": "https://sawalif-tech.com/sawalif/60/"}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" aria-label="سواليف تقنية، الصفحة الرئيسية"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><use href="#mark"/></svg><span>سواليف <b>تقنية</b></span></a>
+  <nav><a href="/sawalif/">كل السوالف</a></nav>
+</div></header>
+
+<main class="art">
+  <div class="crumb"><a href="/sawalif/">مكتبة السوالف</a> ← أوتلوك</div>
+  <div class="meta"><span class="tag t-how">شروحات</span><span>سالفة <bdi dir="ltr" style="font:inherit">#60</bdi> · أوتلوك الكلاسيكي · ويندوز</span></div>
+  <h1>اجتماع مع فريق برا الساعة 10… بتوقيتهم ولا توقيتنا؟</h1>
+  <p class="lead">لا تحسبها في راسك. هذي طريقة إضافة توقيت ثاني في تقويم أوتلوك (<bdi dir="ltr">Show a second time zone</bdi>)، ويطلع لك عمودين ساعات جنب بعض.</p>
+  <div class="quick"><b>باختصار</b><bdi dir="ltr">File → Options → Calendar → Time zones → Show a second time zone → OK</bdi></div>
+
+  <h2>طريقة إضافة توقيت ثاني في تقويم أوتلوك</h2>
+  <ol class="st">
+<li><p><span>افتح أوتلوك واضغط <bdi dir="ltr">File</bdi>.</span></p><img src="file.webp" alt="توقيت ثاني في أوتلوك: زر File" loading="eager"></li>
+<li><p><span>اختر <bdi dir="ltr">Options</bdi>.</span></p><img src="opt.webp" alt="قائمة File في أوتلوك وعليها Options" loading="eager"></li>
+<li><p><span>من اليسار اختر <bdi dir="ltr">Calendar</bdi>.</span></p><img src="cal.webp" alt="قسم Calendar في Outlook Options" loading="lazy"></li>
+<li><p><span>انزل لـ<bdi dir="ltr">Time zones</bdi>، واكتب في <bdi dir="ltr">Label</bdi> اسم لتوقيتك (مثلاً: الرياض).</span></p><img src="l1.webp" alt="خانة Label لتوقيت الرياض في أوتلوك" loading="lazy"></li>
+<li><p><span>حط صح على <bdi dir="ltr">Show a second time zone</bdi>.</span></p><img src="chk.webp" alt="خيار Show a second time zone في أوتلوك" loading="lazy"></li>
+<li><p><span>اكتب اسم التوقيت الثاني في <bdi dir="ltr">Label</bdi> (مثلاً: لندن).</span></p><img src="l2.webp" alt="خانة Label للتوقيت الثاني في أوتلوك" loading="lazy"></li>
+<li><p><span>من <bdi dir="ltr">Time zone</bdi> اختر توقيتهم.</span></p><img src="lon.webp" alt="اختيار المنطقة الزمنية الثانية في أوتلوك" loading="lazy"></li>
+<li><p><span>اضغط <bdi dir="ltr">OK</bdi>.</span></p><img src="ok.webp" alt="زر OK بعد إضافة التوقيت الثاني" loading="lazy"></li>
+<li><p><span>افتح التقويم، ويطلع لك عمود ساعات لكل توقيت.</span></p><img src="res.webp" alt="تقويم أوتلوك فيه توقيتين جنب بعض" loading="lazy"></li>
+  </ol>
+
+  <h2>ملاحظات</h2>
+  <div class="box"><p>التوقيت الثاني يطلع في عرض اليوم أو الأسبوع (<bdi dir="ltr">Day</bdi> و<bdi dir="ltr">Week</bdi>)، مو في عرض الشهر.</p><p>الإعداد يضيف عمود ساعات بس، ومواعيدك ما تتغير.</p></div>
+  <div class="box"><p>في Microsoft 365 تقدر تضيف توقيت ثالث بعد.</p><p>وعلى أوتلوك الجديد: <bdi dir="ltr">Settings → Calendar → View</bdi> ← <bdi dir="ltr">Add time zone</bdi>.</p></div>
+
+  <h2>أسئلة يسألها الناس</h2>
+  <details class="qa"><summary>كيف أضيف توقيت ثاني في تقويم أوتلوك؟</summary><p><bdi dir="ltr">File → Options → Calendar</bdi>، وتحت <bdi dir="ltr">Time zones</bdi> حط صح على <bdi dir="ltr">Show a second time zone</bdi> واختر التوقيت، و<bdi dir="ltr">OK</bdi>.</p></details>
+  <details class="qa"><summary>ليش ما يطلع التوقيت الثاني في التقويم؟</summary><p>يطلع في عرض اليوم أو الأسبوع بس. غيّر العرض من <bdi dir="ltr">Month</bdi> إلى <bdi dir="ltr">Day</bdi> أو <bdi dir="ltr">Week</bdi>.</p></details>
+  <details class="qa"><summary>هل يغيّر أوقات مواعيدي؟</summary><p>لا، يضيف عمود ساعات للعرض بس، ومواعيدك تبقى زي ما هي.</p></details>
+  <p class="src">المصدر: <a href="https://support.microsoft.com/office/add-remove-or-change-time-zones-5ab3e10e-5a6c-46af-ab48-156fedf70c04" target="_blank" rel="noopener">توثيق مايكروسوفت</a></p>
+
+  <div class="vid"><p>تبي تشوفها فيديو؟ السالفة كاملة في ٢٧ ثانية.</p><a class="btn b-tt" href="https://www.tiktok.com/@iswtech" target="_blank" rel="noopener">شوف سوالفنا على تيك توك</a></div>
+
+  <div class="more"><h2 style="margin-top:0">سوالف ثانية في أوتلوك</h2>
+    <a href="/sawalif/57/"><span class="num">#57</span><span>مرسل إيميل لمديرك وجاك رد: انتبه للأخطاء الإملائية!</span></a>
+    <a href="/sawalif/#s43"><span class="num">#43</span><span>ترتب اجتماع مع أكثر من موظف؟</span></a>
+    <a href="/sawalif/#s25"><span class="num">#25</span><span>إيميل يحتاج نقاش؟ حوّله لاجتماع</span></a>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© ٢٠٢٦ سواليف تقنية · <span class="mono">sawalif-tech.com</span></span><span>أسماء البرامج علامات تجارية لأصحابها، والقناة مستقلة وما لها علاقة بمايكروسوفت.</span></div></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 120 120"><path fill="#34C88A" d="M32 12H88A22 22 0 0 1 110 34V70A22 22 0 0 1 98 89.6L104 108L80 92H32A22 22 0 0 1 10 70V34A22 22 0 0 1 32 12Z"/><rect fill="#0F1113" x="38" y="30" width="54" height="10" rx="5"/><rect fill="#F2A93B" x="52" y="47" width="40" height="18" rx="5"/><rect fill="#0F1113" x="28" y="52" width="16" height="8" rx="4"/><rect fill="#0F1113" x="56" y="72" width="36" height="10" rx="5"/></symbol>
+  <symbol id="markLight" viewBox="0 0 120 120"><path fill="#F7F3EA" d="M32 12H88A22 22 0 0 1 110 34V70A22 22 0 0 1 98 89.6L104 108L80 92H32A22 22 0 0 1 10 70V34A22 22 0 0 1 32 12Z"/><rect fill="#0B6B45" x="38" y="30" width="54" height="10" rx="5"/><rect fill="#F2A93B" x="52" y="47" width="40" height="18" rx="5"/><rect fill="#0B6B45" x="28" y="52" width="16" height="8" rx="4"/><rect fill="#0B6B45" x="56" y="72" width="36" height="10" rx="5"/></symbol>
+</svg>
+</body>
+</html>
