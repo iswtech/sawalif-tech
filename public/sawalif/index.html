@@ -32,208 +32,150 @@ a{color:inherit}h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
 <body>
 
 <style>
-.hero{background:var(--scr);color:var(--on);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0 0 40% 0;background-image:radial-gradient(var(--sl) 1.6px,transparent 1.7px);background-size:24px 24px;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
-.nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:20px}
+/* ===== شريط علوي ===== */
+.top{background:var(--scr);color:var(--on);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px}
 .brand b{color:var(--zf);font-weight:700}
-.nav nav{display:flex;gap:6px;flex-wrap:wrap}
-.nav nav a{color:var(--onm);text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px}
-.nav nav a:hover{color:var(--on);background:var(--scr2)}
-.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(24px,5vw,64px) clamp(48px,7vw,96px)}
-.hero h1{font-size:clamp(40px,6.4vw,76px);line-height:1.12;letter-spacing:-.5px}
-.hero h1 span{display:block;color:var(--onm);font-size:.46em;font-weight:500;margin-top:14px;letter-spacing:0}
-.lead{color:var(--on);opacity:.86;font-size:18px;max-width:34em;margin:22px 0 30px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.b-main{background:var(--khb);color:#0b1410}
-.b-main:hover{background:#4bd89b}
-.b-ghost{background:transparent;color:var(--on);box-shadow:inset 0 0 0 1.5px var(--sl)}
-.b-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--onm)}
-.stats{display:flex;gap:clamp(20px,4vw,44px);flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--sl)}
-.stats div{font-size:14px;color:var(--onm)}
-.stats strong{display:block;font-size:clamp(26px,3vw,34px);color:var(--on);font-weight:700;line-height:1.2}
-.stats small{flex-basis:100%;font-size:13px;color:var(--onm)}
-.phone{position:relative;justify-self:center;width:min(100%,330px);aspect-ratio:9/16;border-radius:38px;background:var(--scr);box-shadow:0 0 0 10px #24282c,0 0 0 11px #3a3f44,0 40px 80px -20px rgba(0,0,0,.8);overflow:hidden;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{transform:translateY(30px);opacity:0}}
-.phone::before{content:"";position:absolute;inset:0 0 50% 0;background-image:radial-gradient(#2a2e32 1.2px,transparent 1.3px);background-size:13px 13px}
-.cov{position:absolute;inset:0;padding:20% 9% 0;display:flex;flex-direction:column;gap:6%}
-.cov .row{display:flex;align-items:center;gap:8px}
-.cov .row .tag{height:24px;font-size:12px;padding:0 10px}
-.cov .row span{font-size:11.5px;color:var(--onm);font-weight:500}
-.cov h3{font-size:clamp(22px,6.8vw,29px);line-height:1.35;color:var(--on)}
-.cov h3 em{font-style:normal;color:#ff7a66}
-.mail{background:var(--scr2);border:1px solid var(--sl);border-radius:14px;padding:12px;font-size:12px;color:var(--onm)}
-.mail i{display:block;height:7px;border-radius:4px;background:var(--sl);margin:7px 0}
-.mail i:nth-child(3){width:70%}
-.mail .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.key{display:inline-block;font:600 12px "IBM Plex Mono",monospace;padding:6px 10px;border-radius:6px;background:var(--zf);color:var(--dk);box-shadow:0 3px 0 #a86f17}
-.clock{display:inline-flex;gap:6px;align-items:center;color:var(--khb);font-weight:600;font-size:13px}
-.sig{position:absolute;inset-inline-start:9%;bottom:15%;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--on)}
-.tt{position:absolute;inset:auto 0 0 0;height:13%;background:linear-gradient(transparent,rgba(0,0,0,.6))}
-.big-mark{position:absolute;inset-inline-end:-40px;top:-30px;width:150px;opacity:.95;transform:rotate(-8deg)}
-.hgrid .pic{position:relative}
-@media(max-width:760px){.hgrid{grid-template-columns:1fr}.hgrid .pic{order:2;padding-inline:20px}.big-mark{width:96px;inset-inline-end:0;top:-24px}}
-</style>
-<header class="hero">
-  <div class="wrap">
-    <div class="nav">
-      <a class="brand" href="/" aria-label="سواليف تقنية">
-        <svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><use href="#mark"/></svg>
-        <span>سواليف <b>تقنية</b></span>
-      </a>
-      <nav aria-label="أقسام الموقع">
-        <a href="#popular">الأشهر</a><a href="#library">كل السوالف</a><a href="#cats">التصنيفات</a><a href="/">تابعنا وتواصل</a>
-      </nav>
-    </div>
-    <div class="hgrid" id="top">
-      <div>
-        <h1>التقنية… بس كأنها سالفة<span>اختصارات وحيل توفر وقتك في الدوام</span></h1>
-        <p class="lead">نسولف لك عن أوتلوك وإكسل وويندوز بلهجتنا، في أقل من نص دقيقة. كل سالفة تبدأ بمشكلة تعرفها، وتخلص بحل تقدر تجربه على طول.</p>
-        <div class="cta">
-          <a class="btn b-main" href="https://www.tiktok.com/@iswtech" target="_blank" rel="noopener">تابعنا على تيك توك <span class="mono">@iswtech</span></a>
-          <a class="btn b-ghost" href="#library">دوّر على سالفة</a>
-        </div>
-        <div class="stats">
-          <div><strong>+16 ألف</strong>متابع</div>
-          <div><strong>49.8 ألف</strong>إعجاب</div>
-          <div><strong id="count">53</strong>سالفة</div>
-          <div><strong>كل يوم</strong>سالفة جديدة</div>
-          <small>الأرقام من الحساب بتاريخ ٥ ديسمبر ٢٠٢٦</small>
-        </div>
-      </div>
-      <div class="pic">
-        <div class="phone" aria-label="غلاف سالفة #30">
-          <div class="cov">
-            <div class="row"><span class="tag t-how">شروحات</span><span>سالفة #30</span></div>
-            <h3>أرسلت الإيميل… وتذكّرت <em>الغلطة</em>؟</h3>
-            <div class="mail">To: المدير
-              <i></i><i></i><i></i>
-              <div class="ft"><span class="clock">⏱ يطلع بعد دقيقتين</span><span class="key">Send</span></div>
-            </div>
-          </div>
-          <div class="sig"><svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><use href="#mark"/></svg>سواليف تقنية</div>
-          <div class="tt"></div>
-        </div>
-        <svg class="big-mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#mark"/></svg>
-      </div>
-    </div>
-  </div>
-</header>
+.top nav{display:flex;gap:4px;align-items:center}
+.top nav a{color:var(--onm);text-decoration:none;padding:8px 12px;border-radius:10px;font-size:15px}
+.top nav a:hover{color:var(--on);background:var(--scr2)}
+.top nav a.fol{background:var(--khb);color:#0b1410;font-weight:600}
+.top nav a.fol:hover{background:#4bd89b}
+@media(max-width:560px){.top nav a.home{display:none}}
 
-<style>
-.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.sh h2{font-size:clamp(28px,3.4vw,40px)}
-.sh p{margin:6px 0 0;color:var(--mut);max-width:40em}
-.pop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.pc{background:var(--scr);color:var(--on);border-radius:20px;padding:22px 20px 18px;display:flex;flex-direction:column;gap:14px;text-decoration:none;min-height:300px;position:relative;overflow:hidden;transition:transform .2s}
-.pc:hover{transform:translateY(-4px)}
-.pc::before{content:"";position:absolute;inset:0 0 55% 0;background-image:radial-gradient(#262a2e 1.3px,transparent 1.4px);background-size:16px 16px}
-.pc>*{position:relative}
-.pc .row{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--onm)}
-.pc .tag{height:26px;font-size:12.5px;padding:0 11px}
-.pc h3{font-size:21px;line-height:1.45}
-.pc .k{margin-top:auto;font-size:13px;color:var(--onm)}
-.pc .v{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--sl);padding-top:12px;font-size:14px;color:var(--onm)}
-.pc .v b{color:var(--khb);font-size:22px;font-weight:700}
-.note{font-size:13px;color:var(--mut);margin-top:14px}
-@media(max-width:980px){.pop{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.pop{grid-template-columns:1fr}.pc{min-height:0}}
-</style>
-<section class="band" id="popular">
-  <div class="wrap">
-    <div class="sh"><div><h2>السوالف اللي الكل حفظها</h2><p>أكثر أربع سوالف انشافت في الحساب. اضغط على أي وحدة وتوصلك للحساب.</p></div></div>
-    <div class="pop" id="pop"></div>
-    <p class="note">المشاهدات من شبكة الحساب بتاريخ ٥ ديسمبر ٢٠٢٦.</p>
-  </div>
-</section>
+/* ===== رأس المكتبة ===== */
+.intro{padding-block:clamp(28px,5vw,56px) 18px}
+.intro h1{font-size:clamp(30px,4.6vw,48px)}
+.intro p{margin:8px 0 0;color:var(--mut);font-size:17px;max-width:38em}
 
-<style>
-.lib{background:var(--card);border-block:1px solid var(--line)}
-.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.search{flex:1 1 280px;position:relative}
-.search input{width:100%;height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Readex Pro",sans-serif;padding:0 46px 0 16px}
-.search svg{position:absolute;inset-inline-start:16px;top:16px;color:var(--mut)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Readex Pro",sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips .sep{width:1px;background:var(--line);margin-inline:4px}
-.found{font-size:14px;color:var(--mut);margin:0 0 12px}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.it{border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:var(--bg)}
-.it .n{grid-row:span 3;font:600 15px "IBM Plex Mono",monospace;color:var(--mut);padding-top:4px;direction:ltr}
-.it h3{font-size:17px;font-weight:600;line-height:1.55}
-.it .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut)}
-.it .meta .tag{height:24px;font-size:12px;padding:0 10px}
-.how{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
-.how code{flex:1;font:500 13.5px/1.7 "IBM Plex Mono",monospace;direction:ltr;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
-.how.ar code{font-family:"Readex Pro",sans-serif;direction:rtl;text-align:right}
-.cp{flex:none;min-width:44px;height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mut);font:500 13px "Readex Pro",sans-serif;cursor:pointer;padding:0 10px}
-.cp:hover{color:var(--ink)}.cp.ok{color:var(--kh);border-color:var(--kh)}
-.empty{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--mut)}
-.more{display:flex;justify-content:center;margin-top:20px}
-.more button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-@media(max-width:760px){.list{grid-template-columns:1fr}}
-</style>
-<section class="band lib" id="library">
-  <div class="wrap">
-    <div class="sh"><div><h2>كل السوالف في مكان واحد</h2><p>شفت سالفة وما حفظتها؟ دوّر عليها هنا، وانسخ الخطوات أو الاختصار بضغطة.</p></div></div>
-    <div class="tools">
-      <label class="search"><span hidden>بحث</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input id="q" type="search" placeholder="دوّر: إيميل، إكسل، Ctrl، المدير…" autocomplete="off">
-      </label>
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="فلترة"></div>
-    <p class="found" id="found" aria-live="polite"></p>
-    <div class="list" id="list"></div>
-    <div class="more"><button class="btn" id="moreBtn" type="button">اعرض الباقي</button></div>
-  </div>
-</section>
+/* ===== البحث والتبويبات (ثابتة فوق) ===== */
+.bar{position:sticky;top:64px;z-index:10;background:var(--bg);padding-block:12px 10px;border-bottom:1px solid var(--line)}
+.search{position:relative;display:block}
+.search input{width:100%;height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:17px "Readex Pro",sans-serif;padding:0 48px 0 44px}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search input:focus{border-color:var(--kh);outline:0}
+.search .ic{position:absolute;inset-inline-start:16px;top:17px;color:var(--mut);pointer-events:none}
+.search .clr{position:absolute;inset-inline-end:8px;top:7px;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-size:22px;cursor:pointer;display:none}
+.search.has .clr{display:block}
+.tabs{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "Readex Pro",sans-serif;cursor:pointer;white-space:nowrap}
+.tab small{font:600 12px "IBM Plex Mono",monospace;color:var(--mut)}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-pressed=true] small{color:inherit;opacity:.7}
 
-<style>
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.cat{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.cat h3{font-size:19px}
-.cat p{margin:0;color:var(--mut);font-size:15px}
-.cat b{font-size:14px;color:var(--ink);font-weight:600;margin-top:auto}
-@media(max-width:980px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.cats{grid-template-columns:1fr}}
-</style>
-<section class="band" id="cats">
-  <div class="wrap">
-    <div class="sh"><div><h2>وش نسولف عنه؟</h2><p>كل سالفة لها وسم بلونه، تعرف منه نوعها قبل ما تبدأ.</p></div></div>
-    <div class="cats" id="catGrid"></div>
-  </div>
-</section>
+/* ===== النتائج ===== */
+.res{padding-block:18px 64px}
+.found{font-size:14px;color:var(--mut);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:1fr;gap:10px}}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--kh);transform:translateY(-2px)}
+.card:focus-visible{box-shadow:var(--ring)}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.app{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink)}
+.app i{width:10px;height:10px;border-radius:3px;background:var(--c,#888)}
+.num{font:600 14px "IBM Plex Mono",monospace;color:var(--mut);direction:ltr}
+.card h3{font-size:18px;font-weight:600;line-height:1.55}
+.card .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);padding-top:10px;border-top:1px dashed var(--line)}
+.card .go b{color:var(--kh);font-weight:600}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--mut)}
+mark{background:color-mix(in srgb,var(--zf) 40%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 
-<style>
-.end{background:var(--khd);color:#f3efe6;text-align:center}
-.end .wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
-.end h2{font-size:clamp(34px,5vw,56px)}
-.end h2 b{color:var(--zf)}
-.end p{margin:0;max-width:32em;opacity:.9;font-size:17px}
-.end .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.end .btn{background:#f3efe6;color:#0b3a26}
-.end .btn:hover{background:#fff}
-.end .btn.alt{background:transparent;color:#f3efe6;box-shadow:inset 0 0 0 1.5px rgba(243,239,230,.6)}
-.end .btn.alt:hover{box-shadow:inset 0 0 0 1.5px #f3efe6}
-.contact{margin-top:14px;width:100%;max-width:620px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:rgba(15,17,19,.28);border:1.5px solid rgba(243,239,230,.18);border-radius:20px;padding:22px 24px;text-align:right}
-.contact h3{margin:0 0 4px;font-size:20px;font-weight:700;color:#f3efe6}
-.contact p{margin:0;font-size:15px;opacity:.85}
-.end .btn.wa{background:var(--zf);color:var(--dk);font-weight:700;min-height:52px;padding:0 24px}
-.end .btn.wa:hover{background:#f6bb5f}
-@media (max-width:560px){.contact{flex-direction:column;text-align:center;justify-content:center}.contact .btn.wa{width:100%;justify-content:center}}
-.landing{min-height:100svh;display:flex;align-items:center;padding-block:48px}
-.landing .wrap{width:100%}
-.end .btn.browse{background:#f3efe6;color:#0b3a26;font-weight:700;font-size:18px;min-height:56px;padding:0 30px;border-radius:14px;margin-top:6px}
-.end .btn.browse:hover{background:#fff}
-.socs{display:flex;gap:16px;justify-content:center}
-.soc{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#f3efe6;box-shadow:inset 0 0 0 1.5px rgba(243,239,230,.55);transition:background .2s,color .2s,transform .2s}
-.soc:hover{background:#f3efe6;color:#0b6b45;transform:translateY(-2px)}
-.soc:focus-visible{outline:0;box-shadow:0 0 0 3px #f2a93b}
+/* ===== صفحة السالفة (نافذة) ===== */
+dialog{border:0;padding:0;margin:auto;width:min(640px,calc(100% - 24px));max-height:calc(100svh - 32px);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.55)}
+dialog::backdrop{background:rgba(10,12,14,.6)}
+@media(max-width:620px){dialog{width:100%;max-width:100%;max-height:none;height:100svh;margin:0;border-radius:0}}
+.dh{position:sticky;top:0;background:var(--scr);color:var(--on);padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.dh .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dh .meta{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--onm)}
+.dh .meta .tag{height:26px;font-size:12.5px;padding:0 11px}
+.dh h2{font-size:clamp(22px,4vw,28px);line-height:1.45}
+.x{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--scr2);color:var(--on);font-size:24px;cursor:pointer}
+.db{padding:20px}
+.db h4{margin:0 0 12px;font-size:16px;color:var(--mut);font-weight:500}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.6}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--khb);color:#0b1410;font:700 14px "IBM Plex Mono",monospace}
+.steps li bdi{font-family:"IBM Plex Mono","Readex Pro",monospace;font-weight:500;font-size:15px}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--mut);font-size:14px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.acts .btn{flex:1 1 200px;justify-content:center}
+.b-tt{background:var(--khb);color:#0b1410}.b-tt:hover{background:#4bd89b}
+.b-cp{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.b-cp.ok{color:var(--kh);box-shadow:inset 0 0 0 1.5px var(--kh)}
+.rel{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.rel a{display:flex;gap:10px;align-items:baseline;padding:10px 4px;text-decoration:none;border-radius:8px;font-size:15px}
+.rel a:hover{background:var(--bg)}
+.rel a .num{flex:none}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.pn button{background:transparent;border:0;color:var(--mut);font:500 14px "Readex Pro",sans-serif;cursor:pointer;padding:10px 6px;border-radius:8px}
+.pn button:hover{color:var(--ink)}
+.pn button[disabled]{visibility:hidden}
+
 footer{background:var(--scr);color:var(--onm);font-size:13px;padding-block:22px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="سواليف تقنية، الصفحة الرئيسية">
+      <svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><use href="#mark"/></svg>
+      <span>سواليف <b>تقنية</b></span>
+    </a>
+    <nav aria-label="روابط">
+      <a class="home" href="/">الرئيسية</a>
+      <a class="fol" href="https://www.tiktok.com/@iswtech" target="_blank" rel="noopener">تابعنا على تيك توك</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap intro">
+    <h1>مكتبة السوالف</h1>
+    <p>كل سالفة هنا مشكلة تواجهك في الدوام، وحلها خطوة بخطوة. دوّر على مشكلتك أو اختر البرنامج.</p>
+  </section>
+
+  <div class="bar">
+    <div class="wrap">
+      <label class="search" id="sbox">
+        <span hidden>دوّر على سالفة</span>
+        <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="وش مشكلتك؟ مثلاً: إيميل بالغلط، الصفر يطير، PDF…" autocomplete="off" enterkeyhint="search">
+        <button class="clr" id="clr" type="button" aria-label="امسح البحث">×</button>
+      </label>
+      <div class="tabs" id="tabs" role="group" aria-label="البرنامج"></div>
+    </div>
+  </div>
+
+  <section class="wrap res" aria-live="polite">
+    <p class="found" id="found"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="dh">
+    <div class="row">
+      <div class="meta" id="dMeta"></div>
+      <button class="x" id="dClose" type="button" aria-label="سكّر">×</button>
+    </div>
+    <h2 id="dTitle"></h2>
+  </div>
+  <div class="db">
+    <h4>الحل خطوة بخطوة</h4>
+    <div id="dSteps"></div>
+    <div class="acts">
+      <a class="btn b-tt" id="dVid" target="_blank" rel="noopener">شوف السالفة على تيك توك</a>
+      <button class="btn b-cp" id="dCopy" type="button">انسخ الخطوات</button>
+    </div>
+    <div class="rel" id="dRel"></div>
+    <div class="pn"><button id="dNext" type="button">→ السالفة الأحدث</button><button id="dPrev" type="button">السالفة الأقدم ←</button></div>
+  </div>
+</dialog>
 
 <footer><div class="wrap"><span>© ٢٠٢٦ سواليف تقنية · <span class="mono">sawalif-tech.com</span></span><span>أسماء البرامج علامات تجارية لأصحابها، والقناة مستقلة وما لها علاقة بمايكروسوفت.</span></div></footer>
 
@@ -245,8 +187,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const TT='https://www.tiktok.com/@iswtech';
-const CATS={ai:['ذكاء اصطناعي','t-ai','أدوات الذكاء الاصطناعي، وكيف تستخدمها صح في شغلك.'],how:['شروحات','t-how','أوتلوك وإكسل ووورد وويندوز: أي «كيف أسوي…» خطوة بخطوة.'],apps:['برامج وتطبيقات','t-apps','برامج مجانية وميزات مخفية في جوالك.'],tip:['معلومة سريعة','t-tip','اختصار أو حيلة تتعلمها في أقل من ٣٠ ثانية.']};
-// [رقم، تصنيف، برنامج، العنوان، الخطوات، الخطوات بالعربي؟]
+const CATS={ai:['ذكاء اصطناعي','t-ai'],how:['شروحات','t-how'],apps:['برامج وتطبيقات','t-apps'],tip:['معلومة سريعة','t-tip']};
+// كل سالفة جديدة: أضف صفها آخر المصفوفة
+// [الرقم، التصنيف (ai/how/apps/tip)، البرنامج، المشكلة (العنوان)، الخطوات مفصولة بـ « ← »، والطريقة الثانية بعد «  |  »، 1 إذا الخطوات عربي]
 const S=[
 [1,'tip','ويندوز','سجل الحافظة: كل اللي نسخته محفوظ','Win + V'],
 [2,'tip','ويندوز','شاشتك صارت سوداء فجأة؟','Win + Ctrl + Shift + B'],
@@ -280,7 +223,7 @@ const S=[
 [30,'how','أوتلوك','أرسلت الإيميل… وتذكّرت الغلطة؟','Manage Rules & Alerts ← New Rule ← Apply rule on messages I send ← defer delivery ← 2'],
 [31,'how','ويندوز','خمسين ملف وتبي تغيّر أسماءها كلها؟','Ctrl + A ← F2 ← Enter'],
 [32,'how','أوتلوك','إيميلك ممتلئ ورسايلك ما توصل؟','File ← Tools ← Mailbox Cleanup ← Find'],
-[33,'how','أوتلوك','تنسخ الإيميلات للمترجم؟ أوتلوك يترجمها','File ← Options ← Language ← Translation ← Arabic  |  Translate ← Translate Message'],
+[33,'how','أوتلوك','تنسخ الإيميلات للمترجم؟ أوتلوك يترجمها','File ← Options ← Language ← Translation ← Arabic ← OK ← افتح الإيميل ← Translate ← Translate Message'],
 [34,'how','إكسل','مديرك يبي المتكرر قبل نهاية الدوام؟','Home ← Conditional Formatting ← Highlight Cells Rules ← Duplicate Values'],
 [35,'how','أوتلوك','وين نتغدى؟ تصويت داخل أوتلوك','Options ← Use Voting Buttons ← Custom'],
 [36,'how','أوتلوك','تكتب نفس الأسماء في كل إيميل؟','People ← New Contact Group ← Add Members'],
@@ -300,45 +243,81 @@ const S=[
 [50,'how','وورد','مديرك يبي الملف PDF وانت متوهق؟','File ← Save As ← PDF  |  Ctrl + P ← Microsoft Print to PDF'],
 [51,'how','وورد','فتحت ملف وورد وطلعت الصفحات جنب بعض؟','View ← One Page  |  View ← Page Movement ← Vertical'],
 [52,'tip','ويندوز','السماعة ما تشتغل والاجتماع بدأ؟','Win + Ctrl + V ← Sound output'],
-[53,'how','وورد','عندك نموذج والموظفين يخرّبونه؟','Review ← Restrict Editing ← No changes (Read only) ← Everyone ← Start Enforcing Protection']
+[53,'how','وورد','عندك نموذج والموظفين يخرّبونه؟','Review ← Restrict Editing ← No changes (Read only) ← Everyone ← Start Enforcing Protection'],
+[54,'how','إكسل','الموظفين يخرّبون جدولك في إكسل؟','حدد الخانات اللي يكتبون فيها ← Ctrl + 1 ← Protection ← شيل الصح من Locked ← OK ← Review ← Protect Sheet ← كلمة السر ← OK'],
+[55,'how','أوتلوك','رجعت من الإجازة ولقيت 300 إيميل؟','كليك يمين على Inbox ← Mark All as Read  |  Ctrl + A ← Ctrl + Q'],
+[56,'how','وورد','تقريرك فيه غلاف والرقم طالع عليه؟','Insert ← Page Number ← Bottom of Page ← Plain Number 2 ← Different First Page'],
+[57,'how','أوتلوك','مرسل إيميل لمديرك وجاك رد: انتبه للأخطاء الإملائية!','File ← Options ← Mail ← Always check spelling before sending ← OK'],
+[58,'how','إكسل','كل واحد في الفريق يكتب الحالة بطريقته؟','حدد الخانات ← Data ← Data Validation ← Allow: List ← Source: تم,جاري,متأخر ← OK'],
+[59,'how','وورد','كتبت تقرير ساعتين وسكرته بدون حفظ؟','File ← Info ← Manage Document ← Recover Unsaved Documents ← اختر الملف ← Open ← Save As'],
+[60,'how','أوتلوك','اجتماع مع فريق برا: بتوقيتهم ولا توقيتنا؟','File ← Options ← Calendar ← Time zones ← Show a second time zone ← اختر التوقيت ← OK'],
+[61,'how','باوربوينت','بتعرض قدام الإدارة وخايف تنسى وش بتقول؟','اكتب ملاحظاتك في Notes ← Slide Show ← Use Presenter View ← From Beginning'],
+[62,'how','ويندوز','اللابتوب خرب وتقريرك على سطح المكتب؟','أيقونة OneDrive جنب الساعة ← Help & Settings ← Settings ← Sync and backup ← Manage backup ← شغّل Desktop و Documents ← Save changes']
 ];
-const POP=[[30,'168.9K'],[6,'156.4K'],[5,'142.3K'],[46,'34K']];
+// رابط فيديو تيك توك لكل سالفة (رقم الفيديو). اللي ما لها رابط تودي للحساب.
+const V={53:'7718367023020985621',54:'7718474155049504052',55:'7718733966265666836',56:'7718838387288853780',57:'7719476199319162133',58:'7719847306178071828',59:'7720206793493761288'};
+// الأشهر (من شبكة الحساب ٥ ديسمبر ٢٠٢٦)
+const POP=[30,6,5,46];
+// ألوان البرامج والتبويبات
+const APPC={'أوتلوك':'#2f7fd8','إكسل':'#1f9d5c','وورد':'#3b6fd1','باوربوينت':'#d2603a','ويندوز':'#0f9bd7','ذكاء اصطناعي':'#34c88a','الجوال':'#a970e0','المتصفح':'#e3a21a'};
+const TABS=[['الكل',null],['⭐ الأشهر','pop'],['أوتلوك'],['إكسل'],['وورد'],['ويندوز'],['باوربوينت'],['غيرها','other']];
+const MAIN=['أوتلوك','إكسل','وورد','ويندوز','باوربوينت'];
+
+const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>'#'+String(n).padStart(2,'0');
+const norm=t=>String(t).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652\u0640]/g,'');
 const by=Object.fromEntries(S.map(s=>[s[0],s]));
-document.getElementById('count').textContent=S.length;
+const NEW=[...S].sort((a,b)=>b[0]-a[0]);
+const ways=s=>s[4].split(/\s{2}[|/]\s{2}/).map(w=>w.split(/\s*←\s*/).filter(Boolean));
+const inTab=(s,t)=>!t||(t==='pop'?POP.includes(s[0]):t==='other'?!MAIN.includes(s[2]):s[2]===t);
 
-document.getElementById('pop').innerHTML=POP.map(([n,v])=>{const s=by[n],c=CATS[s[1]];return `<a class="pc" href="${TT}" target="_blank" rel="noopener"><div class="row"><span class="tag ${c[1]}">${c[0]}</span><span>سالفة ${pad(n)}</span></div><h3>${esc(s[3])}</h3><div class="k">${esc(s[2])}</div><div class="v"><span>مشاهدة</span><b class="mono">${v}</b></div></a>`}).join('');
+let tab=null,q='';
+const count=t=>S.filter(s=>inTab(s,t)).length;
+$('tabs').innerHTML=TABS.map(([l,k])=>{k=k===undefined?l:k;const n=count(k);return n?`<button class="tab" type="button" data-k="${k??''}" aria-pressed="${k===null}">${l} <small>${n}</small></button>`:''}).join('');
 
-const counts={};S.forEach(s=>counts[s[1]]=(counts[s[1]]||0)+1);
-document.getElementById('catGrid').innerHTML=Object.entries(CATS).map(([k,c])=>`<div class="cat"><span class="tag ${c[1]}">${c[0]}</span><p>${c[2]}</p><b>${counts[k]||0} سالفة</b></div>`).join('');
-
-const APPS=['أوتلوك','إكسل','ويندوز','وورد','الجوال','ذكاء اصطناعي'];
-let app='',cat='',q='',all=false;
-const chips=document.getElementById('chips');
-chips.innerHTML=`<button class="chip" data-a="" aria-pressed="true">الكل</button>`+APPS.map(a=>`<button class="chip" data-a="${a}" aria-pressed="false">${a}</button>`).join('')+`<span class="sep"></span>`+Object.entries(CATS).map(([k,c])=>`<button class="chip" data-c="${k}" aria-pressed="false">${c[0]}</button>`).join('');
-const norm=t=>t.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ً-ْ]/g,'');
-const list=document.getElementById('list'),found=document.getElementById('found'),more=document.getElementById('moreBtn');
+function hl(t,nq){if(!nq)return esc(t);const n=norm(t);const i=n.indexOf(nq);if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+nq.length))+'</mark>'+esc(t.slice(i+nq.length))}
 function render(){
   const nq=norm(q.trim());
-  const r=S.filter(s=>(!app||s[2]===app)&&(!cat||s[1]===cat)&&(!nq||norm(s[3]+' '+s[2]+' '+s[4]+' '+CATS[s[1]][0]+' '+s[0]).includes(nq))).sort((a,b)=>b[0]-a[0]);
-  const filtered=app||cat||nq;
-  const shown=(all||filtered)?r:r.slice(0,10);
-  found.textContent=filtered?`${r.length} سالفة`:`آخر السوالف أول`;
-  list.innerHTML=shown.length?shown.map(s=>{const c=CATS[s[1]];return `<article class="it"><span class="n">${pad(s[0])}</span><h3>${esc(s[3])}</h3><div class="meta"><span class="tag ${c[1]}">${c[0]}</span><span>${esc(s[2])}</span></div><div class="how${s[5]?' ar':''}"><code>${esc(s[4])}</code><button class="cp" type="button" data-t="${esc(s[4])}" aria-label="انسخ الخطوات">انسخ</button></div></article>`}).join(''):`<p class="empty">ما لقينا سالفة بهالكلمة. جرّب كلمة ثانية، أو اقترحها علينا في التعليقات.</p>`;
-  more.parentElement.style.display=(!filtered&&!all&&r.length>10)?'':'none';
+  let r=NEW.filter(s=>inTab(s,tab)&&(!nq||norm(s[3]+' '+s[2]+' '+s[4]+' '+s[0]).includes(nq)));
+  if(tab==='pop')r=POP.map(n=>by[n]);
+  $('found').textContent=nq?`${r.length} سالفة فيها «${q.trim()}»`:(tab==='pop'?'أكثر السوالف مشاهدة في الحساب':`${r.length} سالفة · الأحدث أول`);
+  $('grid').innerHTML=r.length?r.map(s=>{const st=ways(s)[0].length;return `<button class="card" type="button" data-n="${s[0]}"><span class="row"><span class="app" style="--c:${APPC[s[2]]||'#888'}"><i></i>${esc(s[2])}</span><span class="num">${pad(s[0])}</span></span><h3>${hl(s[3],nq)}</h3><span class="go"><span>${st===2?'خطوتين':st+' '+(st>10||st<2?'خطوة':'خطوات')}</span><b>شوف الحل ←</b></span></button>`}).join(''):`<p class="empty">ما لقينا سالفة عن «${esc(q.trim())}». جرّب كلمة ثانية، أو اكتبها لنا في تعليقات تيك توك ونسوي لها سالفة.</p>`;
 }
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
-  if('a' in b.dataset){app=b.dataset.a;cat=''}else{cat=cat===b.dataset.c?'':b.dataset.c;app=''}
-  chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(('a' in x.dataset)?(x.dataset.a===app&&!cat):(x.dataset.c===cat))));
-  render()});
-document.getElementById('q').addEventListener('input',e=>{q=e.target.value;render()});
-more.addEventListener('click',()=>{all=true;render()});
-list.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;
-  try{await navigator.clipboard.writeText(b.dataset.t);b.textContent='تم ✓';b.classList.add('ok')}
-  catch(_){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='انسخها'}
-  setTimeout(()=>{b.textContent='انسخ';b.classList.remove('ok')},1600)});
-render();
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.k||null;
+  $('tabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
+$('q').addEventListener('input',e=>{q=e.target.value;$('sbox').classList.toggle('has',!!q);render()});
+$('clr').addEventListener('click',()=>{q='';$('q').value='';$('sbox').classList.remove('has');render();$('q').focus()});
+
+// ===== صفحة السالفة =====
+const dlg=$('dlg');let cur=null;
+const stepHTML=t=>/[A-Za-z]/.test(t)&&!/[\u0600-\u06FF]/.test(t)?`<bdi dir="ltr">${esc(t)}</bdi>`:esc(t).replace(/([A-Za-z][A-Za-z0-9 +&:,.'()\-]*[A-Za-z0-9)])/g,'<bdi dir="ltr">$1</bdi>');
+function open(n,push=true){const s=by[n];if(!s)return;cur=n;const c=CATS[s[1]];
+  $('dMeta').innerHTML=`<span class="tag ${c[1]}">${c[0]}</span><span>سالفة <bdi dir="ltr">${pad(n)}</bdi> · ${esc(s[2])}</span>`;
+  $('dTitle').textContent=s[3];
+  $('dSteps').innerHTML=ways(s).map((w,i)=>(i?'<div class="or">أو</div>':'')+`<ol class="steps">${w.map(t=>`<li><span>${stepHTML(t)}</span></li>`).join('')}</ol>`).join('');
+  const v=$('dVid');v.href=V[n]?`${TT}/video/${V[n]}`:TT;v.textContent=V[n]?'شوف السالفة على تيك توك':'شوف السوالف على تيك توك';
+  const cp=$('dCopy');cp.textContent='انسخ الخطوات';cp.classList.remove('ok');
+  const rel=NEW.filter(x=>x[2]===s[2]&&x[0]!==n).slice(0,3);
+  $('dRel').innerHTML=rel.length?`<h4>سوالف ثانية في ${esc(s[2])}</h4>`+rel.map(x=>`<a href="#s${x[0]}" data-n="${x[0]}"><span class="num">${pad(x[0])}</span><span>${esc(x[3])}</span></a>`).join(''):'';
+  const i=NEW.findIndex(x=>x[0]===n);
+  $('dNext').disabled=i<=0;$('dPrev').disabled=i>=NEW.length-1;
+  if(push&&location.hash!=='#s'+n)history.pushState({n},'','#s'+n);
+  if(!dlg.open)dlg.showModal();dlg.querySelector('.db').scrollTop=0;dlg.scrollTop=0;
+}
+function close(){if(dlg.open)dlg.close()}
+dlg.addEventListener('close',()=>{cur=null;if(location.hash.startsWith('#s'))history.pushState({},'',location.pathname+location.search)});
+$('dClose').addEventListener('click',close);
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.n)});
+$('dRel').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();open(+a.dataset.n)});
+$('dNext').addEventListener('click',()=>{const i=NEW.findIndex(x=>x[0]===cur);if(i>0)open(NEW[i-1][0])});
+$('dPrev').addEventListener('click',()=>{const i=NEW.findIndex(x=>x[0]===cur);if(i<NEW.length-1)open(NEW[i+1][0])});
+$('dCopy').addEventListener('click',async()=>{const s=by[cur];const txt=`سالفة ${pad(cur)}: ${s[3]}\n`+ways(s).map(w=>w.map((t,i)=>`${i+1}. ${t}`).join('\n')).join('\nأو:\n')+`\nsawalif-tech.com/sawalif/#s${cur}`;
+  const b=$('dCopy');try{await navigator.clipboard.writeText(txt);b.textContent='تم النسخ ✓';b.classList.add('ok')}catch(_){b.textContent='ما قدرت أنسخ'}});
+const fromHash=()=>{const m=location.hash.match(/^#s(\d+)$/);if(m&&by[+m[1]])open(+m[1],false);else close()};
+addEventListener('popstate',fromHash);
+render();fromHash();
 }
 </script>
 </body>
